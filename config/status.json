@@ -1,0 +1,10 @@
+{
+  "support_guild_id": "0",
+  "support_voice_channel_id": "",
+  "support_server": "https://discord.gg/ton-serveur",
+  "rotation_seconds": 60,
+  "statuses": [
+    "/help",
+    "{servers_ttlcount} serveurs | {members_ttlcount} membres"
+  ]
+}

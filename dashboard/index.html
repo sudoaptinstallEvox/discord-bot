@@ -1,0 +1,277 @@
+<!doctype html>
+<!-- By j6hf - index.html -->
+<!-- Pas de betises avec mon bot -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12151a">
+  <meta name="description" content="Configurez MonBot pour votre serveur Discord.">
+  <title id="site-title">MonBot</title>
+  <link rel="icon" href="/assets/brand/favicon.svg?v=3" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/avatar.png">
+  <script>if(window.self===window.top){try{var t=localStorage.getItem('monbot-theme')||'system';window.__siteStorage=true;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=t==='system'?(d?'dark':'light'):t;}catch(e){window.__siteStorage=false;document.documentElement.dataset.theme='dark';}}else{window.__siteStorage=false;document.documentElement.dataset.theme='dark';}</script>
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/i18n.js" defer></script>
+  <script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" id="home-link" href="/fr/" data-localized-home aria-label="MonBot, accueil" data-i18n-aria="home.link">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/logo.svg?v=3" alt=""></span>
+      <span><strong>MonBot</strong></span>
+    </a>
+    <nav class="top-navigation" aria-label="Navigation principale" data-i18n-aria="nav.main">
+      <a href="/fr/premium" data-localized-premium data-i18n="nav.premium">Premium</a>
+      <a href="https://discord.gg/ton-serveur" target="_blank" rel="noreferrer" data-i18n="nav.support">Support</a>
+    </nav>
+    <div class="top-actions">
+      <a class="button button-quiet hidden" id="top-dashboard-link" href="/fr/dash" data-localized-dashboard data-i18n="nav.dashboard">Configuration</a>
+      <label class="language-picker">
+        <span class="sr-only" data-i18n="language.label">Langue</span>
+        <select id="language-select" aria-label="Langue" data-i18n-aria="language.label">
+          <option value="fr">Français</option>
+          <option value="en">English</option>
+        </select>
+      </label>
+      <a class="button button-primary" id="login-link" href="/fr/login" data-i18n="nav.login">Connexion Discord</a>
+      <div class="user-profile hidden" id="user-profile">
+        <img id="user-avatar" alt="">
+        <span id="user-name"></span>
+      </div>
+      <button class="button button-quiet hidden" id="logout-button" type="button" data-i18n="nav.logout">Déconnexion</button>
+    </div>
+  </header>
+
+  <main>
+    <div class="home" id="welcome">
+      <section class="home-intro">
+        <div class="home-copy">
+          <h1 tabindex="-1" data-i18n="home.title">Tout ton serveur Discord se règle ici.</h1>
+          <p class="home-lead" data-i18n="home.description">MonBot accueille les membres, ouvre les tickets, compte les niveaux, modère les salons et tient les logs. Les réglages se font dans le panel, module par module.</p>
+          <div class="home-actions">
+            <a class="button button-primary button-large localized-login" id="home-cta" data-home-cta href="/fr/login"><span data-i18n="home.login">Se connecter avec Discord</span></a>
+            <a class="home-support" href="https://discord.gg/ton-serveur" target="_blank" rel="noreferrer" data-i18n="home.support">Rejoindre le support</a>
+          </div>
+        </div>
+        <figure class="home-example">
+          <figcaption data-i18n="home.example.label">Exemple de message envoyé par le bot</figcaption>
+          <div class="example-window">
+            <div class="example-channel" data-i18n="home.example.channel">bienvenue</div>
+            <div class="example-message">
+              <img src="/assets/brand/avatar.png" alt="" width="40" height="40">
+              <div class="example-body">
+                <div class="example-author"><strong>MonBot</strong><span class="discord-app-tag">APP</span><span class="example-time" data-i18n="home.example.time">aujourd’hui à 18:42</span></div>
+                <div class="example-embed">
+                  <strong data-i18n="home.example.title">Bienvenue, Camille</strong>
+                  <p data-i18n="home.example.text">Tu es le 248e membre. Lis le règlement avant d’écrire dans les salons.</p>
+                </div>
+                <div class="example-buttons"><span data-i18n="home.example.rules">Lire le règlement</span><span data-i18n="home.example.ticket">Ouvrir un ticket</span></div>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+
+      <dl class="home-stats piped hidden" id="home-stats" aria-label="Statistiques de MonBot" data-i18n-aria="home.stats.label">
+        <div><dt data-i18n="home.stats.servers">Serveurs</dt><dd id="public-server-count">—</dd></div>
+        <div><dt data-i18n="home.stats.commands">Commandes</dt><dd id="public-command-count">—</dd></div>
+        <div><dt data-i18n="home.stats.uptime">En ligne depuis</dt><dd id="public-uptime">—</dd></div>
+        <div><dt data-i18n="home.stats.version">Version</dt><dd id="public-version" data-i18n="home.stats.version_value">1.0</dd></div>
+      </dl>
+
+      <section class="home-modules">
+        <header>
+          <h2 data-i18n="home.features.title">Ce que le bot sait faire</h2>
+          <p data-i18n="home.features.subtitle">Chaque module s’active séparément.</p>
+        </header>
+        <div class="folds" id="module-folds">
+          <div class="fold open" data-preview="arrival">
+            <h3><button type="button" id="module-arrival-button" aria-expanded="true" aria-controls="module-arrival"><span data-i18n="home.feature.arrival.title">Arrivées et départs</span></button></h3>
+            <div class="fold-body" id="module-arrival" role="region" aria-labelledby="module-arrival-button"><p data-i18n="home.feature.arrival.text">Choisis le salon, écris le message et règle la bannière.</p></div>
+          </div>
+          <div class="fold" data-preview="roles">
+            <h3><button type="button" id="module-roles-button" aria-expanded="false" aria-controls="module-roles"><span data-i18n="home.feature.roles.title">Rôles automatiques</span></button></h3>
+            <div class="fold-body" id="module-roles" role="region" aria-labelledby="module-roles-button"><p data-i18n="home.feature.roles.text">Attribue des rôles aux nouveaux membres et configure les rôles vocaux.</p></div>
+          </div>
+          <div class="fold" data-preview="tickets">
+            <h3><button type="button" id="module-tickets-button" aria-expanded="false" aria-controls="module-tickets"><span data-i18n="home.feature.tickets.title">Tickets</span></button></h3>
+            <div class="fold-body" id="module-tickets" role="region" aria-labelledby="module-tickets-button"><p data-i18n="home.feature.tickets.text">Configure les motifs, les accès et le panneau d’assistance.</p></div>
+          </div>
+          <div class="fold" data-preview="moderation">
+            <h3><button type="button" id="module-moderation-button" aria-expanded="false" aria-controls="module-moderation"><span data-i18n="home.feature.moderation.title">Modération</span></button></h3>
+            <div class="fold-body" id="module-moderation" role="region" aria-labelledby="module-moderation-button"><p data-i18n="home.feature.moderation.text">Règle AutoMod et les protections anti-raid du serveur.</p></div>
+          </div>
+          <div class="fold" data-preview="logs">
+            <h3><button type="button" id="module-logs-button" aria-expanded="false" aria-controls="module-logs"><span data-i18n="home.feature.logs.title">Logs</span></button></h3>
+            <div class="fold-body" id="module-logs" role="region" aria-labelledby="module-logs-button"><p data-i18n="home.feature.logs.text">Sélectionne les événements et leur salon de destination.</p></div>
+          </div>
+          <div class="fold" data-preview="levels">
+            <h3><button type="button" id="module-levels-button" aria-expanded="false" aria-controls="module-levels"><span data-i18n="home.feature.levels.title">Niveaux et économie</span></button></h3>
+            <div class="fold-body" id="module-levels" role="region" aria-labelledby="module-levels-button"><p data-i18n="home.feature.levels.text">Ajuste les gains d’XP, les annonces et l’économie.</p></div>
+          </div>
+          <div class="fold" data-preview="notifications">
+            <h3><button type="button" id="module-notifications-button" aria-expanded="false" aria-controls="module-notifications"><span data-i18n="home.feature.notifications.title">Notifications</span></button></h3>
+            <div class="fold-body" id="module-notifications" role="region" aria-labelledby="module-notifications-button"><p data-i18n="home.feature.notifications.text">Annonce les nouvelles vidéos YouTube et les lives Twitch dans Discord.</p></div>
+          </div>
+          <div class="fold" data-preview="messages">
+            <h3><button type="button" id="module-messages-button" aria-expanded="false" aria-controls="module-messages"><span data-i18n="home.feature.messages.title">Webhooks et embeds</span></button></h3>
+            <div class="fold-body" id="module-messages" role="region" aria-labelledby="module-messages-button"><p data-i18n="home.feature.messages.text">Enregistre des embeds interactifs et envoie des messages par webhook.</p></div>
+          </div>
+        </div>
+        <div class="example-window module-preview" aria-live="polite">
+          <div class="example-channel" id="preview-channel"></div>
+          <div class="example-message" id="preview-message">
+            <img src="/assets/brand/avatar.png" alt="" width="40" height="40">
+            <div class="example-body">
+              <div class="example-author"><strong>MonBot</strong><span class="discord-app-tag">APP</span><span class="example-time" data-i18n="home.example.time">aujourd’hui à 18:42</span></div>
+              <div class="example-embed"><strong id="preview-title"></strong><p id="preview-text"></p></div>
+              <div class="example-buttons" id="preview-buttons"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="home-faq" id="faq">
+        <h2 data-i18n="faq.title">Questions fréquentes</h2>
+        <div class="folds" id="faq-folds">
+          <div class="fold">
+            <h3><button type="button" id="faq-1-button" aria-expanded="false" aria-controls="faq-1"><span data-i18n="faq.1.question">MonBot est-il gratuit ?</span></button></h3>
+            <div class="fold-body" id="faq-1" role="region" aria-labelledby="faq-1-button"><p data-i18n="faq.1.answer">Oui, tous les modules sont utilisables sans payer. Le Premium à 4,99 € par mois augmente certaines limites et ajoute les images personnalisées.</p></div>
+          </div>
+          <div class="fold">
+            <h3><button type="button" id="faq-2-button" aria-expanded="false" aria-controls="faq-2"><span data-i18n="faq.2.question">Comment l’ajouter à mon serveur ?</span></button></h3>
+            <div class="fold-body" id="faq-2" role="region" aria-labelledby="faq-2-button"><p data-i18n="faq.2.answer">Connecte-toi avec Discord, puis clique sur ton serveur grisé dans le panel. Discord te demande de confirmer l’invitation.</p></div>
+          </div>
+          <div class="fold">
+            <h3><button type="button" id="faq-3-button" aria-expanded="false" aria-controls="faq-3"><span data-i18n="faq.3.question">Qui peut modifier les réglages ?</span></button></h3>
+            <div class="fold-body" id="faq-3" role="region" aria-labelledby="faq-3-button"><p data-i18n="faq.3.answer">Les membres qui ont la permission « Gérer le serveur » ou « Administrateur » sur Discord. Les sauvegardes du serveur sont réservées aux administrateurs.</p></div>
+          </div>
+          <div class="fold">
+            <h3><button type="button" id="faq-4-button" aria-expanded="false" aria-controls="faq-4"><span data-i18n="faq.4.question">Le panel voit-il mon mot de passe Discord ?</span></button></h3>
+            <div class="fold-body" id="faq-4" role="region" aria-labelledby="faq-4-button"><p data-i18n="faq.4.answer">Non. La connexion se fait sur le site de Discord. Le panel reçoit seulement ton profil et la liste de tes serveurs.</p></div>
+          </div>
+          <div class="fold">
+            <h3><button type="button" id="faq-5-button" aria-expanded="false" aria-controls="faq-5"><span data-i18n="faq.5.question">Sur combien de serveurs marche le Premium ?</span></button></h3>
+            <div class="fold-body" id="faq-5" role="region" aria-labelledby="faq-5-button"><p data-i18n="faq.5.answer">Trois. Lance /activer-premium sur chaque serveur choisi. Tu peux en retirer un après 24 heures, mais ses options Premium sont alors supprimées.</p></div>
+          </div>
+          <div class="fold">
+            <h3><button type="button" id="faq-6-button" aria-expanded="false" aria-controls="faq-6"><span data-i18n="faq.6.question">Puis-je sauvegarder mon serveur ?</span></button></h3>
+            <div class="fold-body" id="faq-6" role="region" aria-labelledby="faq-6-button"><p data-i18n="faq.6.answer">Oui, avec /backup creer. Chaque compte garde 3 sauvegardes, ou 6 avec Premium. Tu les retrouves dans les paramètres.</p></div>
+          </div>
+          <div class="fold">
+            <h3><button type="button" id="faq-7-button" aria-expanded="false" aria-controls="faq-7"><span data-i18n="faq.7.question">Comment supprimer mes données ?</span></button></h3>
+            <div class="fold-body" id="faq-7" role="region" aria-labelledby="faq-7-button"><p data-i18n="faq.7.answer">Ouvre les paramètres du panel, section Données. La suppression se confirme sur place.</p></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section class="premium-public hidden" id="premium-public">
+      <header class="premium-intro">
+        <h1>MonBot Premium</h1>
+        <p id="premium-public-description"></p>
+      </header>
+      <div class="premium-columns">
+        <section class="premium-offer">
+          <p class="premium-price"><strong>4,99 €</strong><span data-i18n="premium.per_month">/ mois</span></p>
+          <p data-i18n="premium.contact_detail">Pour souscrire, contacte l’équipe sur le Discord officiel.</p>
+          <div id="premium-public-actions"></div>
+          <p class="premium-note" data-i18n="premium.web_later">Le paiement se fait en dehors du panel.</p>
+        </section>
+        <section>
+          <h2 data-i18n="premium.benefits">Avantages inclus</h2>
+          <ul class="premium-list" id="premium-public-benefits"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="empty-state hidden" id="empty-state">
+      <h2 data-i18n="empty.no_servers">Aucun serveur administrable</h2>
+      <p data-i18n="empty.no_servers_detail">Connecte-toi avec un compte qui possède « Gérer le serveur » sur un serveur Discord.</p>
+      <a class="button button-primary localized-login" href="/fr/login" data-i18n="empty.change_account">Changer de compte</a>
+    </section>
+
+    <section class="panel-layout hidden" id="dashboard">
+      <aside class="server-rail" aria-label="Serveurs Discord" data-i18n-aria="servers.label">
+        <div class="rail-logo" id="rail-logo" role="img" aria-label="Avatar du compte Discord"></div>
+        <div class="rail-divider"></div>
+        <div class="server-rail-list" id="server-rail-list"></div>
+        <div class="rail-bottom">
+          <a class="rail-settings" id="rail-settings" href="/fr/settings" data-localized-settings aria-label="Paramètres" title="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h9M16 7h5M3 17h5M12 17h9"/><rect x="12" y="5" width="4" height="4"/><rect x="8" y="15" width="4" height="4"/></svg></a>
+        </div>
+      </aside>
+
+      <aside class="category-sidebar">
+        <div class="sidebar-heading">
+          <span class="sidebar-server-mark" id="sidebar-server-mark" aria-hidden="true">P</span>
+          <div><small data-i18n="sidebar.server">Serveur</small><strong id="sidebar-server-name" data-i18n="sidebar.choose">Choisis un serveur</strong></div>
+        </div>
+        <label class="module-search">
+          <input id="module-search" type="search" placeholder="Rechercher un module" data-i18n-placeholder="search.modules" autocomplete="off">
+        </label>
+        <nav class="category-nav" id="category-nav" aria-label="Catégories de configuration" data-i18n-aria="sidebar.categories"></nav>
+        <button class="module-search-toggle" id="module-search-toggle" type="button" aria-expanded="false" aria-controls="module-search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+          <span class="sr-only" data-i18n="search.modules">Rechercher un module</span>
+        </button>
+      </aside>
+
+      <section class="workspace" id="workspace">
+        <div class="workspace-empty" id="workspace-empty">
+          <h1 data-i18n="empty.choose_server">Choisis un serveur</h1>
+          <p><span data-i18n="empty.choose_server_line1">Les serveurs où MonBot est installé sont en couleur.</span><br><span data-i18n="empty.choose_server_line2">Les icônes grisées permettent de l’inviter.</span></p>
+        </div>
+        <div class="workspace-content hidden" id="workspace-content">
+          <header class="workspace-heading">
+            <div>
+              <h1 id="page-title" tabindex="-1">Vue d’ensemble</h1>
+              <p id="page-description"></p>
+            </div>
+            <a class="button button-quiet workspace-settings" href="/fr/settings" data-localized-settings data-i18n="settings.title">Paramètres</a>
+          </header>
+          <div class="category-content" id="category-content"></div>
+        </div>
+      </section>
+
+    </section>
+
+    <div class="save-bar hidden" id="save-bar" role="status">
+      <div><strong data-i18n="save.pending">Modifications non enregistrées</strong><span data-i18n="save.detail">Enregistre pour appliquer les changements au serveur.</span></div>
+      <div class="save-actions">
+        <button class="button button-quiet" id="discard-button" type="button" data-i18n="save.cancel">Annuler</button>
+        <button class="button button-primary" id="save-button" type="button" data-i18n="save.button">Sauvegarder les modifications</button>
+      </div>
+    </div>
+
+    <div class="modal hidden" id="unsaved-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+      <div class="modal-card">
+        <h2 id="modal-title" data-i18n="modal.title">Sauvegarder les modifications ?</h2>
+        <p data-i18n="modal.detail">Tu as des changements qui ne sont pas encore appliqués à ce serveur.</p>
+        <div class="modal-actions">
+          <button class="button button-quiet" id="modal-stay" type="button" data-i18n="modal.stay">Rester ici</button>
+          <button class="button button-quiet" id="modal-discard" type="button" data-i18n="modal.ignore">Ignorer</button>
+          <button class="button button-primary" id="modal-save" type="button" data-i18n="modal.save">Sauvegarder</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast hidden" id="toast" role="status"></div>
+  </main>
+  <footer class="site-footer">
+    <span>© MonBot</span>
+    <nav aria-label="Informations légales" data-i18n-aria="legal.navigation">
+      <a data-legal-link="notice" href="/fr/legal/notice" data-i18n="legal.notice">Mentions légales</a>
+      <a data-legal-link="privacy" href="/fr/legal/privacy" data-i18n="legal.privacy">Confidentialité</a>
+      <a data-legal-link="terms" href="/fr/legal/terms" data-i18n="legal.terms">Conditions d’utilisation</a>
+      <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="legal.cookies">Cookies</a>
+    </nav>
+  </footer>
+  <aside class="cookie-notice hidden" id="cookie-notice" aria-live="polite">
+    <div><strong data-i18n="cookie.title">Cookies nécessaires</strong><p data-i18n="cookie.detail">Nous utilisons uniquement les cookies nécessaires à la connexion et à la mémorisation de la langue. Aucun outil d’audience n’est actif.</p></div>
+    <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="cookie.more">En savoir plus</a>
+    <button class="button button-quiet" id="cookie-dismiss" type="button" data-i18n="cookie.dismiss">Compris</button>
+  </aside>
+</body>
+</html>

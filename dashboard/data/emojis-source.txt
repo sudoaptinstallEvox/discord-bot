@@ -1,0 +1,5 @@
+The emoji catalog is generated from Unicode Emoji 18.0 emoji-test.txt and CLDR French and English annotations.
+Unicode Emoji data: https://unicode.org/Public/emoji/latest/emoji-test.txt
+CLDR annotations: https://github.com/unicode-org/cldr/tree/main/common/annotations
+Unicode terms of use: https://www.unicode.org/terms_of_use.html
+CLDR data license: Unicode-3.0

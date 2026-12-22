@@ -1,0 +1,19 @@
+{
+  "colors": {
+    "primary": "#B7BEC8",
+    "bright": "#D8DEE8",
+    "lavender": "#E7EBF0",
+    "deep": "#717985",
+    "background": "#191B20",
+    "button_background": "#2C3037",
+    "success": "#3DD68C",
+    "error": "#E5484D",
+    "warning": "#F5A524",
+    "info": "#B7BEC8"
+  },
+  "footer": {
+    "text": "> MonBot - 1.0",
+    "icon_url": null
+  },
+  "bypass_explicit_color": true
+}

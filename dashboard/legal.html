@@ -1,0 +1,63 @@
+<!doctype html>
+<!-- By j6hf - legal.html -->
+<!-- Pas de betises avec mon bot -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12151a">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="/assets/brand/favicon.svg?v=3" type="image/svg+xml">
+  <title id="site-title">Informations légales — MonBot</title>
+  <script>if(window.self===window.top){try{var t=localStorage.getItem('monbot-theme')||'system';window.__siteStorage=true;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=t==='system'?(d?'dark':'light'):t;}catch(e){window.__siteStorage=false;document.documentElement.dataset.theme='dark';}}else{window.__siteStorage=false;document.documentElement.dataset.theme='dark';}</script>
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/i18n.js" defer></script>
+  <script src="/assets/js/legal.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/fr/" data-localized-home aria-label="MonBot">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/logo.svg?v=3" alt=""></span>
+      <span><strong>MonBot</strong></span>
+    </a>
+    <label class="language-picker">
+      <span class="sr-only" data-i18n="language.label">Langue</span>
+      <select id="language-select" aria-label="Langue" data-i18n-aria="language.label">
+        <option value="fr">Français</option><option value="en">English</option>
+      </select>
+    </label>
+  </header>
+  <main class="legal-main">
+    <a class="legal-back" id="legal-back" href="/fr/">Retour à MonBot</a>
+    <div class="legal-grid">
+      <nav class="legal-nav" aria-label="Informations légales" data-i18n-aria="legal.navigation">
+        <a data-legal-link="notice" href="/fr/legal/notice" data-i18n="legal.notice">Mentions légales</a>
+        <a data-legal-link="privacy" href="/fr/legal/privacy" data-i18n="legal.privacy">Confidentialité</a>
+        <a data-legal-link="terms" href="/fr/legal/terms" data-i18n="legal.terms">Conditions d’utilisation</a>
+        <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="legal.cookies">Cookies</a>
+      </nav>
+      <article class="legal-card">
+        <h1 id="legal-title"></h1>
+        <p class="legal-updated" id="legal-updated"></p>
+        <div class="legal-draft-warning" id="legal-draft-warning" role="note"></div>
+        <div class="legal-content" id="legal-content"></div>
+      </article>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <span>© MonBot</span>
+    <nav aria-label="Informations légales" data-i18n-aria="legal.navigation">
+      <a data-legal-link="notice" href="/fr/legal/notice" data-i18n="legal.notice">Mentions légales</a>
+      <a data-legal-link="privacy" href="/fr/legal/privacy" data-i18n="legal.privacy">Confidentialité</a>
+      <a data-legal-link="terms" href="/fr/legal/terms" data-i18n="legal.terms">Conditions d’utilisation</a>
+      <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="legal.cookies">Cookies</a>
+    </nav>
+  </footer>
+  <aside class="cookie-notice hidden" id="cookie-notice" aria-live="polite">
+    <div><strong data-i18n="cookie.title">Cookies nécessaires</strong><p data-i18n="cookie.detail">Nous utilisons uniquement les cookies nécessaires à la connexion et à la mémorisation de la langue. Aucun outil d’audience n’est actif.</p></div>
+    <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="cookie.more">En savoir plus</a>
+    <button class="button button-quiet" id="cookie-dismiss" type="button" data-i18n="cookie.dismiss">Compris</button>
+  </aside>
+</body>
+</html>

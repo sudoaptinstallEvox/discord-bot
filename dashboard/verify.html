@@ -1,0 +1,61 @@
+<!doctype html>
+<!-- By j6hf - verify.html -->
+<!-- Pas de betises avec mon bot -->
+<html lang="fr" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12151a">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/assets/brand/favicon.svg?v=3" type="image/svg+xml">
+  <title data-i18n="verify.page_title">Vérification — MonBot</title>
+  <script>if(window.self===window.top){try{var t=localStorage.getItem('monbot-theme')||'system';window.__siteStorage=true;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=t==='system'?(d?'dark':'light'):t;}catch(e){window.__siteStorage=false;document.documentElement.dataset.theme='dark';}}else{window.__siteStorage=false;document.documentElement.dataset.theme='dark';}</script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/theme.js"></script>
+  <script src="/assets/js/i18n.js" defer></script>
+  <script src="/assets/js/verify.js" defer></script>
+</head>
+<body class="captcha-body">
+  <header class="topbar">
+    <a class="brand" href="/fr/" data-localized-home aria-label="MonBot">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/logo.svg?v=3" alt=""></span>
+      <span><strong>MonBot</strong></span>
+    </a>
+    <label class="language-picker">
+      <span class="sr-only" data-i18n="language.label">Langue</span>
+      <select id="language-select" aria-label="Langue" data-i18n-aria="language.label">
+        <option value="fr">Français</option><option value="en">English</option>
+      </select>
+    </label>
+  </header>
+  <main class="captcha-main">
+    <section class="captcha-card" aria-labelledby="captcha-title">
+      <h1 id="captcha-title" data-i18n="verify.title">Confirme ton accès</h1>
+      <p class="captcha-intro" data-i18n="verify.intro">Recopie les caractères de l’image pour continuer.</p>
+      <form id="captcha-form">
+        <div class="captcha-image-frame">
+          <canvas id="captcha-canvas" width="304" height="110" role="img" aria-label="Code captcha à recopier" data-i18n-aria="verify.canvas"></canvas>
+        </div>
+        <div class="captcha-refresh-row">
+          <button class="button button-quiet" id="captcha-refresh" type="button" disabled data-i18n="verify.refresh">Nouvelle image</button>
+          <p class="captcha-refresh-status" id="captcha-refresh-status" role="status" aria-live="polite"></p>
+        </div>
+        <label class="captcha-answer-label" for="captcha-answer" data-i18n="verify.answer">Code affiché</label>
+        <input class="field-control captcha-answer" id="captcha-answer" name="answer" type="text" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="8" required>
+        <label class="captcha-consent">
+          <input id="captcha-consent" type="checkbox" required>
+          <span data-i18n="verify.consent">J’ai pris connaissance de l’information sur l’utilisation éventuelle d’une empreinte réseau ci-dessous.</span>
+        </label>
+        <button class="button button-primary captcha-submit" id="captcha-submit" type="submit" data-i18n="verify.submit">Vérifier</button>
+      </form>
+      <p class="captcha-status" id="captcha-status" role="status" aria-live="polite"></p>
+    </section>
+    <aside class="captcha-privacy">
+      <strong data-i18n="verify.data_title">Information sur les données</strong>
+      <p data-i18n="verify.data">Cette page reçoit l’adresse IP nécessaire à la connexion. Si l’administrateur a activé l’anti-double compte, elle est transformée en empreinte HMAC pour comparer les vérifications de ce serveur. L’adresse IP brute n’est pas enregistrée ; l’empreinte expire après 30 jours. Une correspondance demande une vérification par l’équipe et ne déclenche pas de bannissement automatique.</p>
+    </aside>
+  </main>
+  <footer class="captcha-footer">© MonBot</footer>
+</body>
+</html>

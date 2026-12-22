@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.pytest_cache/
+.ruff_cache/
+
+/data/
+save/
+temp/
+temp_v2/
+archive/
+db/
+
+assets/tickets/
+*.log
+*.tmp
+*.corrompu-*
+.cache/
+.local/
+*.zip
+
+Manager Bot/log/bot.json
+Manager Bot/log/*.sqlite3*
+
+*.bak*
+archive/

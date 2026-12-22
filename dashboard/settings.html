@@ -1,0 +1,228 @@
+<!doctype html>
+<!-- By j6hf - settings.html -->
+<!-- Pas de betises avec mon bot -->
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#12151a">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/assets/brand/favicon.svg?v=3" type="image/svg+xml">
+  <title id="site-title">Paramètres — MonBot</title>
+  <script>if(window.self===window.top){try{var t=localStorage.getItem('monbot-theme')||'system';window.__siteStorage=true;var d=window.matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=t==='system'?(d?'dark':'light'):t;}catch(e){window.__siteStorage=false;document.documentElement.dataset.theme='dark';}}else{window.__siteStorage=false;document.documentElement.dataset.theme='dark';}</script>
+  <script src="/assets/js/theme.js"></script>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script src="/assets/js/i18n.js" defer></script>
+  <script src="/assets/js/settings.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/fr/" data-localized-home aria-label="MonBot">
+      <span class="brand-mark" aria-hidden="true"><img src="/assets/brand/logo.svg?v=3" alt=""></span>
+      <span><strong>MonBot</strong></span>
+    </a>
+    <div class="top-actions">
+      <a class="button button-quiet" href="/fr/dash" data-localized-dashboard data-i18n="settings.back_dashboard">Retour au panel</a>
+      <div class="user-profile hidden" id="user-profile">
+        <img id="user-avatar" alt="">
+        <span id="user-name"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="settings-main" id="settings-main" hidden>
+    <header class="settings-head">
+      <h1 data-i18n="settings.title">Paramètres</h1>
+      <p data-i18n="settings.subtitle">Compte, apparence, langue et confidentialité.</p>
+    </header>
+    <div class="settings-grid">
+      <nav class="settings-nav" aria-label="Sections" data-i18n-aria="settings.nav">
+        <a href="#account" data-i18n="settings.account">Compte</a>
+        <a href="#premium" data-i18n="settings.premium">Serveurs Premium</a>
+        <a href="#backups" data-i18n="settings.backups">Backups</a>
+        <a href="#appearance" data-i18n="settings.appearance">Apparence</a>
+        <a href="#language" data-i18n="settings.language">Langue</a>
+        <a href="#privacy" data-i18n="settings.privacy">Confidentialité</a>
+        <a href="#data" data-i18n="settings.data">Données</a>
+      </nav>
+
+      <div class="settings-content">
+        <section class="section-card" id="account">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.account">Compte</h2><p data-i18n="settings.account_detail">Le compte Discord connecté au panel.</p></div>
+          </header>
+          <div class="section-body">
+            <div class="account-head">
+              <img id="account-avatar" alt="" width="64" height="64">
+              <div><strong id="account-name"></strong><span id="account-handle"></span></div>
+            </div>
+            <dl class="settings-facts">
+              <div><dt data-i18n="settings.account.id">Identifiant Discord</dt><dd id="account-id">—</dd></div>
+              <div><dt data-i18n="settings.account.managed">Serveurs que tu gères</dt><dd id="account-managed">—</dd></div>
+              <div><dt data-i18n="settings.account.installed">Avec MonBot</dt><dd id="account-installed">—</dd></div>
+            </dl>
+            <div>
+              <button class="button button-quiet" id="logout-button" type="button" data-i18n="settings.logout">Se déconnecter</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="premium">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.premium">Serveurs Premium</h2><p data-i18n="settings.premium_detail">Ton Premium couvre jusqu’à 3 serveurs. Tu peux en retirer un 24 heures après son activation.</p></div>
+            <span class="slot-count hidden" id="premium-usage"></span>
+          </header>
+          <div class="section-body">
+            <div class="slot-list" id="premium-servers">
+              <p class="field-help" data-i18n="premium_servers.loading">Chargement des serveurs…</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="backups">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.backups">Backups</h2><p data-i18n="settings.backups_detail">Tes sauvegardes de serveurs. Chaque compte peut en garder 3, ou 6 avec Premium.</p></div>
+          </header>
+          <div class="section-body">
+            <p class="field-help" id="backups-usage"></p>
+            <p class="backup-limit-warning hidden" id="backups-limit"></p>
+            <div class="backup-list" id="backups-list">
+              <p class="field-help" data-i18n="backups.loading">Chargement des sauvegardes…</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="appearance">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.appearance">Apparence</h2><p data-i18n="settings.appearance_detail">Réglages d’affichage, enregistrés sur cet appareil.</p></div>
+          </header>
+          <div class="section-body">
+            <div class="toggle-row">
+              <div class="toggle-copy"><strong data-i18n="settings.theme">Thème</strong></div>
+              <div class="segmented" role="radiogroup" data-pref="theme" aria-label="Thème" data-i18n-aria="settings.theme">
+                <label class="segmented-option"><input type="radio" name="theme" value="light"><span data-i18n="settings.theme.light">Clair</span></label>
+                <label class="segmented-option"><input type="radio" name="theme" value="dark"><span data-i18n="settings.theme.dark">Sombre</span></label>
+                <label class="segmented-option"><input type="radio" name="theme" value="system"><span data-i18n="settings.theme.system">Système</span></label>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-copy"><strong data-i18n="settings.size">Taille de l’interface</strong></div>
+              <div class="segmented" role="radiogroup" data-pref="size" aria-label="Taille de l’interface" data-i18n-aria="settings.size">
+                <label class="segmented-option"><input type="radio" name="size" value="normal"><span data-i18n="settings.size.normal">Normale</span></label>
+                <label class="segmented-option"><input type="radio" name="size" value="large"><span data-i18n="settings.size.large">Grande</span></label>
+              </div>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-copy"><strong data-i18n="settings.density">Affichage compact</strong><span data-i18n="settings.density_detail">Réduit les espacements dans le panel.</span></div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Affichage compact" data-i18n-aria="settings.density" data-pref="density" data-on="compact" data-off="comfortable"><span class="slider"></span></button>
+            </div>
+            <div class="toggle-row">
+              <div class="toggle-copy"><strong data-i18n="settings.motion">Réduire les animations</strong><span data-i18n="settings.motion_detail">Supprime les transitions et le défilement animé.</span></div>
+              <button class="switch" type="button" role="switch" aria-checked="false" aria-label="Réduire les animations" data-i18n-aria="settings.motion" data-pref="motion" data-on="reduced" data-off="full"><span class="slider"></span></button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="language">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.language">Langue</h2><p data-i18n="settings.language_detail">Langue du panel et des pages publiques.</p></div>
+          </header>
+          <div class="section-body">
+            <div class="toggle-row">
+              <div class="toggle-copy"><strong data-i18n="settings.language">Langue</strong></div>
+              <select class="field-control" id="settings-language" aria-label="Langue" data-i18n-aria="settings.language">
+                <option value="fr">Français</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card" id="privacy">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.privacy">Confidentialité</h2><p data-i18n="settings.privacy_detail">Ce qui est stocké sur cet appareil et les documents qui l’encadrent.</p></div>
+          </header>
+          <div class="section-body">
+            <div class="toggle-copy">
+              <strong data-i18n="cookie.title">Cookies nécessaires</strong>
+              <span data-i18n="cookie.detail">Nous utilisons uniquement les cookies nécessaires à la connexion et à la mémorisation de la langue. Aucun outil d’audience n’est actif.</span>
+            </div>
+            <div class="settings-links">
+              <a class="settings-link" data-legal-link="privacy" href="/fr/legal/privacy" data-i18n="legal.privacy">Confidentialité</a>
+              <a class="settings-link" data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="legal.cookies">Cookies</a>
+              <a class="settings-link" data-legal-link="terms" href="/fr/legal/terms" data-i18n="legal.terms">Conditions d’utilisation</a>
+              <a class="settings-link" data-legal-link="notice" href="/fr/legal/notice" data-i18n="legal.notice">Mentions légales</a>
+            </div>
+            <div class="settings-action">
+              <div class="toggle-copy"><strong data-i18n="settings.reset">Réinitialiser les préférences</strong><span data-i18n="settings.reset_detail">Efface le thème, l’affichage et l’avis cookies de cet appareil.</span></div>
+              <button class="button button-quiet" id="reset-prefs" type="button" data-i18n="settings.reset.button">Réinitialiser</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="section-card settings-danger" id="data">
+          <header class="section-heading">
+            <div><h2 data-i18n="settings.data">Données</h2></div>
+          </header>
+          <div class="section-body">
+            <div class="settings-action">
+              <div class="toggle-copy">
+                <strong data-i18n="settings.delete.title">Supprimer toutes mes données de serveur</strong>
+                <span data-i18n="settings.delete.text">Efface la configuration enregistrée par MonBot pour les serveurs dont tu es administrateur.</span>
+              </div>
+              <button class="button button-danger" id="delete-data-start" type="button" data-i18n="settings.delete.button">Supprimer mes données</button>
+            </div>
+            <div class="settings-confirm hidden" id="delete-data-confirm" role="alert">
+              <span data-i18n="settings.delete.warning">Cette action est définitive.</span>
+              <div class="save-actions">
+                <button class="button button-quiet" id="delete-data-cancel" type="button" data-i18n="save.cancel">Annuler</button>
+                <button class="button button-danger-fill" id="delete-data-submit" type="button" data-i18n="settings.delete.confirm">Confirmer la suppression</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal hidden" id="premium-remove-modal" role="dialog" aria-modal="true" aria-labelledby="premium-remove-title" aria-describedby="premium-remove-warning" tabindex="-1">
+    <div class="modal-card">
+      <h2 id="premium-remove-title" data-i18n="premium_servers.remove_title">Retirer ce serveur ?</h2>
+      <p class="modal-subject" id="premium-remove-name"></p>
+      <p id="premium-remove-warning" data-i18n="premium_servers.warning">Toutes les options Premium de ce serveur seront supprimées. Cette action est définitive.</p>
+      <div class="modal-actions">
+        <button class="button button-quiet" id="premium-remove-cancel" type="button" data-i18n="backups.cancel">Annuler</button>
+        <button class="button button-danger-fill" id="premium-remove-confirm" type="button" data-i18n="premium_servers.remove">Retirer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal hidden" id="backup-delete-modal" role="dialog" aria-modal="true" aria-labelledby="backup-delete-title" tabindex="-1">
+    <div class="modal-card">
+      <h2 id="backup-delete-title" data-i18n="backups.delete_title">Supprimer cette sauvegarde ?</h2>
+      <p data-i18n="backups.delete_warning">Cette action est irréversible. La sauvegarde sera définitivement supprimée et ne pourra pas être récupérée.</p>
+      <p class="backup-delete-id" id="backup-delete-id"></p>
+      <div class="modal-actions">
+        <button class="button button-quiet" id="backup-delete-cancel" type="button" data-i18n="backups.cancel">Annuler</button>
+        <button class="button button-danger-fill" id="backup-delete-confirm" type="button" data-i18n="backups.delete_confirm">Supprimer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status"></div>
+  <footer class="site-footer">
+    <span>© MonBot</span>
+    <nav aria-label="Informations légales" data-i18n-aria="legal.navigation">
+      <a data-legal-link="notice" href="/fr/legal/notice" data-i18n="legal.notice">Mentions légales</a>
+      <a data-legal-link="privacy" href="/fr/legal/privacy" data-i18n="legal.privacy">Confidentialité</a>
+      <a data-legal-link="terms" href="/fr/legal/terms" data-i18n="legal.terms">Conditions d’utilisation</a>
+      <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="legal.cookies">Cookies</a>
+    </nav>
+  </footer>
+  <aside class="cookie-notice hidden" id="cookie-notice" aria-live="polite">
+    <div><strong data-i18n="cookie.title">Cookies nécessaires</strong><p data-i18n="cookie.detail">Nous utilisons uniquement les cookies nécessaires à la connexion et à la mémorisation de la langue. Aucun outil d’audience n’est actif.</p></div>
+    <a data-legal-link="cookies" href="/fr/legal/cookies" data-i18n="cookie.more">En savoir plus</a>
+    <button class="button button-quiet" id="cookie-dismiss" type="button" data-i18n="cookie.dismiss">Compris</button>
+  </aside>
+</body>
+</html>
